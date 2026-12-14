@@ -8,7 +8,7 @@ A web camera wall for AREDN mesh networks and other private networks, with two o
 | `km6slf/camwall-nvr` | **CamWall NVR**: records the cameras (AV1, hardware encoding), playback, exports, deployments with ICS 214 close-out. |
 | `km6slf/camwall-ai` | **CamWall AI**: people and vehicle detection, event alerts by profile, search, face watch, event descriptions by a local language model. |
 
-Each image holds the programs of a [GitHub release](https://github.com/km6slf/CamWall/releases), checked against
+Each image holds the programs of a [GitHub release](https://github.com/km6slf/aredn-camwall/releases), checked against
 the release's `SHA256SUMS.txt`, for x64 (`linux/amd64`) and ARM64 (`linux/arm64`, Raspberry Pi 4/5).
 Tags: the version (`2.2.2`, `0.1.2`), `latest`, and for CamWall also `2.2`.
 
@@ -28,7 +28,7 @@ with it.
 All three with one command, from a compose file:
 
 ```sh
-curl -fsSLO https://raw.githubusercontent.com/km6slf/CamWall/main/packaging/docker/docker-compose.hub.yml
+curl -fsSLO https://raw.githubusercontent.com/km6slf/aredn-camwall/main/packaging/docker/docker-compose.hub.yml
 docker compose -f docker-compose.hub.yml up -d
 ```
 
@@ -43,4 +43,4 @@ runs MemryX's driver and mxa_manager).
 ## More
 
 Documentation, other installs (Windows installers, Debian packages, macOS) and the source:
-https://github.com/km6slf/CamWall. Licence: GPL-3.0.
+https://github.com/km6slf/aredn-camwall. Licence: GPL-3.0.

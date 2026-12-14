@@ -3,6 +3,9 @@
 ![CamWall showing eight live cameras: Caltrans traffic cameras and simulated test feeds, streaming AV1 at about 100–140 kbit/s per tile](docs/images/camera-wall.png)
 **A web camera wall with PTZ control for IP cameras on home networks and AREDN meshes.**
 
+This repository was renamed from `km6slf/CamWall` to `km6slf/aredn-camwall` in December 2026; old links and
+clone URLs redirect here. The program is still called CamWall.
+
 CamWall runs on one computer and shows all your IP cameras on a web page that any browser (PC, Mac, phone,
 tablet) can open. It was built for amateur-radio emergency communications groups that put cameras on
 [AREDN](https://www.arednmesh.org/) mesh networks, where bandwidth is scarce, and works just as well on an
@@ -44,7 +47,7 @@ which raises events, draws overlays and searches. You pair them in Settings > Ad
 for cameras and accounts. Live video now uses the best codec your hardware encodes (AV1 where possible) and has a
 small tier for mesh viewers. See [Add-ons](docs/addons.md) and the [changelog](CHANGELOG.md). To upgrade, install the new version over the old one: settings, cameras and accounts are kept.
 
-Get the files from the **[latest release](https://github.com/km6slf/CamWall/releases/latest)**. Every download
+Get the files from the **[latest release](https://github.com/km6slf/aredn-camwall/releases/latest)**. Every download
 is self-contained: no .NET or other runtime to install first (ffmpeg, for video, is optional and separate).
 
 | File | For | What it is |
@@ -97,7 +100,7 @@ Ready-made images of each release are on Docker Hub, for x64 and ARM64 (Raspberr
 [`km6slf/camwall-ai`](https://hub.docker.com/r/km6slf/camwall-ai). They are separate images; to run all three:
 
 ```sh
-curl -fsSLO https://raw.githubusercontent.com/km6slf/CamWall/main/packaging/docker/docker-compose.hub.yml
+curl -fsSLO https://raw.githubusercontent.com/km6slf/aredn-camwall/main/packaging/docker/docker-compose.hub.yml
 docker compose -f docker-compose.hub.yml up -d          # or name the ones you want: ... up -d camwall camwall-nvr
 docker exec -it camwall /opt/camwall/CamWall --reset-admin admin    # create the admin account (no terminal: see below)
 docker restart camwall
@@ -114,7 +117,7 @@ docker run -d --name camwall --network host -e TZ=America/Los_Angeles -v camwall
 
 Open `http://<host address>:8088/` and log in. The images are built by GitHub Actions from each release's files,
 checked against its `SHA256SUMS.txt`. To build the image yourself instead:
-`docker build -t camwall https://github.com/km6slf/CamWall.git#main:packaging/docker`.
+`docker build -t camwall https://github.com/km6slf/aredn-camwall.git#main:packaging/docker`.
 
 - **Starting with the computer**: the containers don't start again when the computer or Docker restarts unless you
   ask for it: add `--restart unless-stopped` (or `restart: unless-stopped` in the compose file).
@@ -181,7 +184,7 @@ pip install numpy onnx                                    # Windows
 ```
 
 ```sh
-git clone https://github.com/km6slf/CamWall.git
+git clone https://github.com/km6slf/aredn-camwall.git
 cd CamWall
 git pull                                        # later, to update
 ```
@@ -224,7 +227,7 @@ No .NET needed on the host: the `.src` Dockerfiles build from source inside the 
 fetches the models):
 
 ```sh
-B=https://github.com/km6slf/CamWall.git#main
+B=https://github.com/km6slf/aredn-camwall.git#main
 docker build -f packaging/docker/Dockerfile.src     -t camwall     "$B"
 docker build -f packaging/docker/Dockerfile.nvr.src -t camwall-nvr "$B"
 docker build -f packaging/docker/Dockerfile.ai.src  -t camwall-ai  "$B"

@@ -8,7 +8,7 @@ Recommends: ffmpeg
 Suggests: ufw
 Section: video
 Priority: optional
-Homepage: https://github.com/km6slf/CamWall
+Homepage: https://github.com/km6slf/aredn-camwall
 Description: Network video recorder for CamWall cameras
  CamWall NVR records CamWall's cameras, plays the footage back and manages
  deployments. It pairs with CamWall for its camera list and accounts, can re-encode

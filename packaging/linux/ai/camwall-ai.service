@@ -1,6 +1,6 @@
 [Unit]
 Description=CamWall AI (detection, tracking and event profiles for CamWall)
-Documentation=https://github.com/km6slf/CamWall
+Documentation=https://github.com/km6slf/aredn-camwall
 After=network-online.target mxa-manager.service
 Wants=network-online.target
 

@@ -1,6 +1,6 @@
 [Unit]
 Description=CamWall NVR (recording and playback for CamWall)
-Documentation=https://github.com/km6slf/CamWall
+Documentation=https://github.com/km6slf/aredn-camwall
 After=network-online.target
 Wants=network-online.target
 

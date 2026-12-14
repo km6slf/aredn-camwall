@@ -1,5 +1,5 @@
 # CamWall AI container image, built from a CamWall AI release on GitHub (x64 or ARM64, picked automatically).
-#   docker build -t camwall-ai -f Dockerfile.ai https://github.com/km6slf/CamWall.git#main:packaging/docker
+#   docker build -t camwall-ai -f Dockerfile.ai https://github.com/km6slf/aredn-camwall.git#main:packaging/docker
 #   docker run -d --name camwall-ai --network host -v camwall-ai-data:/var/lib/camwall-ai camwall-ai
 #   Add for a MemryX MX3 (the host runs MemryX's driver and mxa_manager):  --device /dev/memx0
 #   Or for VA-API decoding on Intel/AMD:  --device /dev/dri --group-add <render GID> --group-add <video GID>
@@ -21,7 +21,7 @@ RUN set -eu \
  && apt-get install -y --no-install-recommends ffmpeg mesa-va-drivers $va ca-certificates libssl3t64 zlib1g libstdc++6 pciutils \
       tzdata curl \
  && arch=$([ "${TARGETARCH:-amd64}" = "arm64" ] && echo arm64 || echo x64) \
- && f="camwall-ai-${VERSION}-linux-${arch}.tar.gz" && url="https://github.com/km6slf/CamWall/releases/download/v${RELEASE}" \
+ && f="camwall-ai-${VERSION}-linux-${arch}.tar.gz" && url="https://github.com/km6slf/aredn-camwall/releases/download/v${RELEASE}" \
  && curl -fsSL -o "/tmp/$f" "$url/$f" && curl -fsSL -o /tmp/SHA256SUMS.txt "$url/SHA256SUMS.txt" \
  && (cd /tmp && grep -E "[ *]$f\$" SHA256SUMS.txt | sha256sum -c -) \
  && tar -xzf "/tmp/$f" -C /tmp && rm -f "/tmp/$f" /tmp/SHA256SUMS.txt \

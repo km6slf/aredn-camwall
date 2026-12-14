@@ -9,7 +9,7 @@ Ready-made images of each release, for x64 and ARM64: `km6slf/camwall`, `km6slf/
 They are separate images: `docker pull km6slf/camwall` gets only the camera wall. For all three, use the compose file:
 
 ```sh
-curl -fsSLO https://raw.githubusercontent.com/km6slf/CamWall/main/packaging/docker/docker-compose.hub.yml
+curl -fsSLO https://raw.githubusercontent.com/km6slf/aredn-camwall/main/packaging/docker/docker-compose.hub.yml
 docker compose -f docker-compose.hub.yml up -d                        # all three
 docker compose -f docker-compose.hub.yml up -d camwall camwall-nvr    # or only some
 ```
@@ -34,7 +34,7 @@ running container's policy can be changed with `docker update --restart unless-s
 The Dockerfile downloads the CamWall release for the host's architecture from GitHub, so nothing else is needed:
 
 ```sh
-docker build -t camwall https://github.com/km6slf/CamWall.git#main:packaging/docker
+docker build -t camwall https://github.com/km6slf/aredn-camwall.git#main:packaging/docker
 docker run -d --name camwall --network host -e TZ=America/Los_Angeles \
   -v camwall-data:/var/lib/camwall camwall
 ```
@@ -57,9 +57,9 @@ docker compose up -d
 context is the whole repository, so it works for any branch or commit, for example main:
 
 ```sh
-docker build -f packaging/docker/Dockerfile.src     -t camwall     https://github.com/km6slf/CamWall.git#main
-docker build -f packaging/docker/Dockerfile.nvr.src -t camwall-nvr https://github.com/km6slf/CamWall.git#main
-docker build -f packaging/docker/Dockerfile.ai.src  -t camwall-ai  https://github.com/km6slf/CamWall.git#main
+docker build -f packaging/docker/Dockerfile.src     -t camwall     https://github.com/km6slf/aredn-camwall.git#main
+docker build -f packaging/docker/Dockerfile.nvr.src -t camwall-nvr https://github.com/km6slf/aredn-camwall.git#main
+docker build -f packaging/docker/Dockerfile.ai.src  -t camwall-ai  https://github.com/km6slf/aredn-camwall.git#main
 ```
 
 From a clone, use `.` (the repository root) as the context instead. The AI build also downloads its models
@@ -171,7 +171,7 @@ docker exec -i camwall-nvr sh -c 'cat > /var/lib/camwall-nvr/config.json' < conf
 ## Updating
 
 ```sh
-docker build --no-cache -t camwall --build-arg VERSION=<new version> https://github.com/km6slf/CamWall.git#main:packaging/docker
+docker build --no-cache -t camwall --build-arg VERSION=<new version> https://github.com/km6slf/aredn-camwall.git#main:packaging/docker
 docker rm -f camwall && docker run -d --name camwall --network host -v camwall-data:/var/lib/camwall camwall
 ```
 

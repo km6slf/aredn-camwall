@@ -1,5 +1,5 @@
 # CamWall container image, built from a CamWall release on GitHub (x64 or ARM64, picked automatically).
-#   docker build -t camwall https://github.com/km6slf/CamWall.git#main:packaging/docker
+#   docker build -t camwall https://github.com/km6slf/aredn-camwall.git#main:packaging/docker
 #   docker run -d --name camwall --network host -v camwall-data:/var/lib/camwall camwall
 # Another release:  --build-arg VERSION=2.2.2      From your own build (dist/linux-*): use Dockerfile.local
 # From source, no .NET needed on the host (e.g. before a release): use Dockerfile.src
@@ -15,7 +15,7 @@ RUN set -eu \
  && apt-get install -y --no-install-recommends ffmpeg mesa-va-drivers $va ca-certificates libssl3t64 zlib1g libstdc++6 \
       fonts-dejavu-core tzdata curl libcap2-bin \
  && arch=$([ "${TARGETARCH:-amd64}" = "arm64" ] && echo arm64 || echo x64) \
- && f="camwall-${VERSION}-linux-${arch}.tar.gz" && url="https://github.com/km6slf/CamWall/releases/download/v${VERSION}" \
+ && f="camwall-${VERSION}-linux-${arch}.tar.gz" && url="https://github.com/km6slf/aredn-camwall/releases/download/v${VERSION}" \
  && curl -fsSL -o "/tmp/$f" "$url/$f" && curl -fsSL -o /tmp/SHA256SUMS.txt "$url/SHA256SUMS.txt" \
  && (cd /tmp && grep -E "[ *]$f\$" SHA256SUMS.txt | sha256sum -c -) \
  && tar -xzf "/tmp/$f" -C /tmp && rm -f "/tmp/$f" /tmp/SHA256SUMS.txt \

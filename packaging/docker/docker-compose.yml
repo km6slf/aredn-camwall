@@ -1,11 +1,11 @@
 # CamWall with Docker Compose (save this file anywhere, then:  docker compose up -d)
 # Builds CamWall from source on main (no .NET needed on the host). For the smaller image made from the release
-# files instead:  context: https://github.com/km6slf/CamWall.git#main:packaging/docker   (no dockerfile line)
+# files instead:  context: https://github.com/km6slf/aredn-camwall.git#main:packaging/docker   (no dockerfile line)
 # Host networking lets CamWall find cameras (ONVIF, AREDN node) and announce camwall.local.
 services:
   camwall:
     build:
-      context: https://github.com/km6slf/CamWall.git#main
+      context: https://github.com/km6slf/aredn-camwall.git#main
       dockerfile: packaging/docker/Dockerfile.src
     image: camwall
     container_name: camwall

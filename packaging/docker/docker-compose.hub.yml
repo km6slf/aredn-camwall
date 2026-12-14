@@ -1,5 +1,5 @@
 # CamWall, CamWall NVR and CamWall AI from Docker Hub, all three with one command:
-#   curl -fsSLO https://raw.githubusercontent.com/km6slf/CamWall/main/packaging/docker/docker-compose.hub.yml
+#   curl -fsSLO https://raw.githubusercontent.com/km6slf/aredn-camwall/main/packaging/docker/docker-compose.hub.yml
 #   docker compose -f docker-compose.hub.yml up -d
 # Only the camera wall:   docker compose -f docker-compose.hub.yml up -d camwall
 # Wall and recording:     docker compose -f docker-compose.hub.yml up -d camwall camwall-nvr

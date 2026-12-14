@@ -8,7 +8,7 @@ Recommends: ffmpeg, memx-accl, mxa-manager
 Suggests: ufw
 Section: video
 Priority: optional
-Homepage: https://github.com/km6slf/CamWall
+Homepage: https://github.com/km6slf/aredn-camwall
 Description: Detection, tracking and event profiles for CamWall cameras
  CamWall AI analyses CamWall's cameras (from the CamWall NVR's relay when it records
  them) with object detection on a MemryX MX3, a GPU or the CPU, tracks people and
