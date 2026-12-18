@@ -256,7 +256,7 @@ To test the installed services rather than a build folder, build the installers 
 [Inno Setup 6](https://jrsoftware.org/isdl.php):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File packaging\windowsuild.ps1 -Product All    # writes dist\*-setup.exe
+powershell -ExecutionPolicy Bypass -File packaging\windows\build.ps1 -Product All    # writes dist\*-setup.exe
 ```
 
 Install CamWall first with **Install ffmpeg** ticked: it puts a copy of ffmpeg in `C:\Program Files\CamWall ffmpeg`
