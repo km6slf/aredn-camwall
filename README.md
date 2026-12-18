@@ -11,6 +11,8 @@ tablet) can open. It was built for amateur-radio emergency communications groups
 [AREDN](https://www.arednmesh.org/) mesh networks, where bandwidth is scarce, and works just as well on an
 ordinary LAN.
 
+**Community:** questions, results and help on [Discord](https://discord.gg/weAmrTWFkW).
+
 - **Finds cameras for you**: on an AREDN mesh it watches the node's host list and adds every camera it can log
   into; on any network it can inspect an address or scan a range (like Blue Iris's "find/inspect").
 - **Any camera with a picture**: ONVIF cameras (most IP cameras), RTSP-only cameras, MJPEG streams, or any snapshot URL,
